@@ -6,6 +6,62 @@
   <description>Data science, machine learning and agentic AI systems in plain language.</description>
   <language>en</language>
   <item>
+    <title>Workflow or agent? How AI systems are put together</title>
+    <link>https://learn.aerieintelligence.com/workflows-or-agents/</link>
+    <guid>https://learn.aerieintelligence.com/workflows-or-agents/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>An AI system is either a workflow, where the steps are fixed in code, or an agent, where the model decides its own next step. Start with the simplest version that works, and add steps or freedom only when they clearly help.</description>
+    <content:encoded>&lt;p&gt;An online shop gets two hundred customer emails a day. Where is my order? Can I return this? The zip broke after a week. The owner wants AI to help. Should they build an &amp;quot;AI agent&amp;quot;?&lt;/p&gt;
+&lt;p&gt;Maybe not. In a widely read guide, Anthropic, the company behind Claude, says the teams that succeed usually build simple pieces they can combine, not complicated systems. Their first piece of advice is to find the simplest solution that works, and to add complexity only when needed.&lt;/p&gt;
+&lt;p&gt;This note follows that guide. It explains the two ways an AI system can be put together, and how to choose between them.&lt;/p&gt;
+&lt;h2 id=&quot;the-idea-in-plain-words&quot;&gt;The idea, in plain words&lt;/h2&gt;
+&lt;p&gt;Everything starts with one building block: a language model with extras. It can &lt;strong&gt;search&lt;/strong&gt; for information, use &lt;strong&gt;tools&lt;/strong&gt; (look up an order, send an email) and &lt;strong&gt;remember&lt;/strong&gt; things between steps.&lt;/p&gt;
+&lt;p&gt;There are then two ways to arrange the work:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;A workflow.&lt;/strong&gt; A person decides the steps in advance and writes them in code. The model does the thinking inside each step, but the order of steps is fixed.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An agent.&lt;/strong&gt; The model decides the steps itself. It picks a tool, looks at the result, decides what to do next, and keeps going until the job is done or a limit is reached.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Anthropic uses &lt;strong&gt;agentic systems&lt;/strong&gt; as the name for both.&lt;/p&gt;
+&lt;div class=&quot;callout callout--tip&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;callout__title&quot;&gt;A quick way to tell them apart&lt;/p&gt;&lt;p&gt;Ask who decides what happens next. If the answer is your code, it is a workflow. If the answer is the model, it is an agent.&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;Workflows are predictable and easier to check. Agents are flexible, but slower, more expensive and harder to predict. For many jobs, neither is needed: one good request to the model, with the right information included, is enough.&lt;/p&gt;
+&lt;h2 id=&quot;five-workflow-patterns&quot;&gt;Five workflow patterns&lt;/h2&gt;
+&lt;p&gt;The guide names five patterns that come up again and again. Here they are on the shop&amp;#39;s inbox:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Chaining.&lt;/strong&gt; Steps in a fixed order, each using the last one&amp;#39;s output. &lt;em&gt;Shop:&lt;/em&gt; write a reply, then translate it for overseas customers.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Routing.&lt;/strong&gt; Sort the input, then send it to the right handler. &lt;em&gt;Shop:&lt;/em&gt; returns go to one set of instructions, delivery questions to another.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Parallel.&lt;/strong&gt; Several calls at once, then combine the results. &lt;em&gt;Shop:&lt;/em&gt; one call writes the reply while another checks it for rude or risky wording.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Manager and workers.&lt;/strong&gt; One model splits the task and hands out the parts. &lt;em&gt;Shop:&lt;/em&gt; &amp;quot;compare these five suppliers&amp;quot; becomes five research tasks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Writer and reviewer.&lt;/strong&gt; One model drafts, another critiques, repeat. &lt;em&gt;Shop:&lt;/em&gt; a reviewer sends a refund reply back until it states the policy correctly.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Routing has a money-saving bonus: easy questions can go to a small, cheap model and hard ones to a stronger model.&lt;/p&gt;
+&lt;p&gt;The difference between &amp;quot;parallel&amp;quot; and &amp;quot;manager and workers&amp;quot; matters. In parallel work, you decide the parts in advance. A manager decides the parts after reading the task, because you could not have known them beforehand.&lt;/p&gt;
+&lt;h2 id=&quot;a-worked-example&quot;&gt;A worked example&lt;/h2&gt;
+&lt;p&gt;Back to the shop. A sensible build, from simple to complex:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;One request.&lt;/strong&gt; Paste the return policy into the instructions and ask the model to draft replies that a person approves. This alone might handle most emails.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Routing.&lt;/strong&gt; If return emails and delivery emails need very different handling, sort them first and give each type its own instructions.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;An agent, for one job only.&lt;/strong&gt; &amp;quot;Where is my order?&amp;quot; needs a look at the order system, maybe the courier&amp;#39;s tracking page, maybe a follow-up question to the customer. The steps differ every time, so let the model choose them, with tools that can only &lt;em&gt;read&lt;/em&gt; order data.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Notice that refunds never go to an agent. Sending money is hard to undo, so a person approves it.&lt;/p&gt;
+&lt;h2 id=&quot;when-an-agent-makes-sense&quot;&gt;When an agent makes sense&lt;/h2&gt;
+&lt;p&gt;Agents suit jobs where you cannot predict the number of steps, and where success is easy to check. The guide picks two promising examples:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Customer support&lt;/strong&gt;, where the conversation needs real data and actions, and success means &amp;quot;the problem was solved&amp;quot;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Coding&lt;/strong&gt;, where automated tests say whether the fix works, so the agent can keep trying until they pass.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The risks are cost and &lt;strong&gt;compounding errors&lt;/strong&gt;. One wrong step early on can steer every later step in the wrong direction. The guide&amp;#39;s advice is to test agents in a safe, closed-off setting, and to add limits such as a maximum number of steps and points where a person checks the work.&lt;/p&gt;
+&lt;h2 id=&quot;where-it-goes-wrong&quot;&gt;Where it goes wrong&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Reaching for an agent first.&lt;/strong&gt; It feels modern, but a fixed workflow is cheaper, faster and easier to debug.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Hiding the work in a framework.&lt;/strong&gt; Ready-made agent libraries save time, but they can hide what is actually sent to the model. The guide suggests starting with direct calls, which often take only a few lines of code.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Sloppy tools.&lt;/strong&gt; The model only knows a tool through its description. In Anthropic&amp;#39;s own coding agent, the model kept getting file locations wrong, until the team changed the tool to require the full location every time. After that, the errors stopped. They say they spent more time on the tools than on the main instructions.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;callout callout--note&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;callout__title&quot;&gt;Three principles from the guide&lt;/p&gt;&lt;p&gt;Keep the design simple. Show the agent&amp;#39;s plan, so people can see what it is doing. Describe and test its tools as carefully as you would design a screen for a human.&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id=&quot;what-i-39-m-still-unsure-about&quot;&gt;What I&amp;#39;m still unsure about&lt;/h2&gt;
+&lt;p&gt;The guide is from December 2024, and agent tooling has changed fast since. Anthropic itself now points readers to newer material. The patterns seem durable; the specific models and frameworks it names will date. I would like to know where the line between &amp;quot;workflow&amp;quot; and &amp;quot;agent&amp;quot; sits in practice, since many real systems are a workflow with one small agent inside.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
     <title>How does data analysis work, step by step?</title>
     <link>https://learn.aerieintelligence.com/data-analytics-process/</link>
     <guid>https://learn.aerieintelligence.com/data-analytics-process/</guid>
