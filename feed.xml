@@ -6,6 +6,81 @@
   <description>Data science, machine learning and agentic AI systems in plain language.</description>
   <language>en</language>
   <item>
+    <title>What makes an AI system &quot;agentic&quot;?</title>
+    <link>https://learn.aerieintelligence.com/what-makes-ai-agentic/</link>
+    <guid>https://learn.aerieintelligence.com/what-makes-ai-agentic/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <description>An agentic AI system works in several steps instead of one: it plans, uses tools, checks its own work and tries again. How agentic it is depends on how much it decides for itself. Building one well means measuring where it fails.</description>
+    <content:encoded>&lt;p&gt;Ask an AI to write an essay and it will start at the first word and keep going to the last, without stopping to look anything up or reread what it wrote. Imagine asking a person to write that way, never pressing backspace. The result would be passable at best.&lt;/p&gt;
+&lt;p&gt;A person does it differently. They make an outline, look up what they don&amp;#39;t know, write a draft, read it back, and fix the weak parts. An &lt;strong&gt;agentic&lt;/strong&gt; AI system works the same way: in several steps, with the model deciding some of them itself.&lt;/p&gt;
+&lt;p&gt;These are my notes from the Agentic AI course by Andrew Ng at DeepLearning.AI, rewritten in plain words.&lt;/p&gt;
+&lt;h2 id=&quot;the-idea-in-plain-words&quot;&gt;The idea, in plain words&lt;/h2&gt;
+&lt;p&gt;An agentic workflow is a process where an AI app takes &lt;strong&gt;several steps&lt;/strong&gt; to finish a task, instead of answering in one go. The steps can include searching the web, running a calculation, checking a draft, or handing part of the job to another AI.&lt;/p&gt;
+&lt;p&gt;Is a given system an &amp;quot;agent&amp;quot;? The course suggests a more useful question: &lt;strong&gt;how much does it decide for itself?&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Less autonomous.&lt;/strong&gt; A person fixed every step in code: search, then read, then write. The AI only writes the text inside each step.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Semi-autonomous.&lt;/strong&gt; The AI makes some choices, such as which of the given tools to use, or which search results are worth reading.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Highly autonomous.&lt;/strong&gt; The AI decides most steps itself, and may even write new tools as it goes.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;More freedom is not automatically better. It is harder to predict and to check.&lt;/p&gt;
+&lt;h2 id=&quot;four-common-patterns&quot;&gt;Four common patterns&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;1. Reflection.&lt;/strong&gt; The AI reviews its own work and improves it, like a writer reading their draft. It works much better with &lt;strong&gt;outside feedback&lt;/strong&gt;. Code can be run, and the error message shows what to fix. A word-count tool can show that a caption is too long. A web search can check whether a date is right.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. Tool use.&lt;/strong&gt; The model can&amp;#39;t look things up or calculate reliably on its own, so it is given tools: web search, a calculator or code runner, email, a calendar, a database.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;3. Planning.&lt;/strong&gt; Faced with a request like &amp;quot;Do you have round sunglasses in stock under $100?&amp;quot;, the AI first writes a plan: find round sunglasses, check which are in stock, keep those under $100. Then it carries out the plan step by step. Research in the course shows that letting the model &lt;strong&gt;write and run code&lt;/strong&gt; as its plan often works better than a fixed menu of small tools.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. Several agents.&lt;/strong&gt; A big task can be split between specialists, like a marketing team: a researcher who looks up trends, a designer who makes the images, and a writer who turns it into copy. A &amp;quot;manager&amp;quot; agent can decide who does what.&lt;/p&gt;
+&lt;div class=&quot;callout callout--tip&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;callout__title&quot;&gt;Where to start&lt;/p&gt;&lt;p&gt;Reflection and tool use are the easiest patterns to get right. Planning and teams of agents are more powerful but harder to control, so add them when the simpler patterns are not enough.&lt;/p&gt;&lt;/div&gt;
+&lt;h2 id=&quot;a-worked-example&quot;&gt;A worked example&lt;/h2&gt;
+&lt;p&gt;A shop uses AI to answer &amp;quot;Where is my order?&amp;quot; emails in three steps:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The AI turns the email into a search of the orders database.&lt;/li&gt;
+&lt;li&gt;The database returns the order.&lt;/li&gt;
+&lt;li&gt;The AI writes a reply to the customer.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The replies are often wrong. Should the team switch models? Rewrite the reply instructions? The course&amp;#39;s answer: &lt;strong&gt;don&amp;#39;t guess, count.&lt;/strong&gt; Take 50 emails where something went wrong, look at what happened at each step (this record is called a &lt;strong&gt;trace&lt;/strong&gt;), and note which step broke.&lt;/p&gt;
+&lt;p&gt;In the course&amp;#39;s version of this example, the counts look like this:&lt;/p&gt;
+&lt;div class=&quot;note-table&quot;&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Step&lt;/th&gt;
+&lt;th&gt;Share of bad emails with a problem here&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;AI writes the database search&lt;/td&gt;
+&lt;td&gt;75%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Database returns the order&lt;/td&gt;
+&lt;td&gt;4%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;AI writes the reply&lt;/td&gt;
+&lt;td&gt;30%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;The shares add up to more than 100% because one email can go wrong at more than one step.&lt;/p&gt;
+&lt;p&gt;The reply sounds like the problem, because that is what the customer sees. But three out of four failures start earlier, at the database search. That is where the effort should go first.&lt;/p&gt;
+&lt;h2 id=&quot;how-to-build-one&quot;&gt;How to build one&lt;/h2&gt;
+&lt;p&gt;The course gives a working rhythm:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Start rough.&lt;/strong&gt; Build a simple version end to end, quickly.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Look at the outputs.&lt;/strong&gt; Read real results and notice what you wish were better.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Count the errors&lt;/strong&gt; by step, as above.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Build a small test&lt;/strong&gt; of about 20 examples for the problems you found, and rerun it after each change.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;There are two kinds of test. Some can be checked by &lt;strong&gt;code&lt;/strong&gt;: is the extracted date correct, is the caption under ten words? Others need judgement, such as whether a chart is clear. For those, a second AI can act as &lt;strong&gt;judge&lt;/strong&gt;, and it grades more consistently with a checklist (&amp;quot;has a title&amp;quot;, &amp;quot;axes are labelled&amp;quot;) than with &amp;quot;rate this from 1 to 5&amp;quot;.&lt;/p&gt;
+&lt;h2 id=&quot;where-it-goes-wrong&quot;&gt;Where it goes wrong&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Improving the wrong step.&lt;/strong&gt; Without counting errors, teams polish the part they can see, not the part that breaks.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Reflection without feedback.&lt;/strong&gt; Asking a model &amp;quot;is this good?&amp;quot; helps a little. Giving it real evidence, like an error message or a failed test, helps much more.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Building tests too early.&lt;/strong&gt; You can&amp;#39;t know what to test until you have seen the system fail. Look first, then measure.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Forgetting time and cost.&lt;/strong&gt; Every extra step adds waiting time and fees. Timing each step shows which ones to speed up, run in parallel, or hand to a cheaper model.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;what-i-39-m-still-unsure-about&quot;&gt;What I&amp;#39;m still unsure about&lt;/h2&gt;
+&lt;p&gt;The course&amp;#39;s examples are small and clean. I don&amp;#39;t yet know how many examples a test needs before you can trust it, or how to judge the judge: if an AI grades the work, something still has to check that its grades are right.&lt;/p&gt;
+</content:encoded>
+  </item>
+  <item>
     <title>Workflow or agent? How AI systems are put together</title>
     <link>https://learn.aerieintelligence.com/workflows-or-agents/</link>
     <guid>https://learn.aerieintelligence.com/workflows-or-agents/</guid>
